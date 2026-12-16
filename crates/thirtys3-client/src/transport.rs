@@ -25,7 +25,10 @@ fn crypto_provider() -> rustls::crypto::CryptoProvider {
     rustls::crypto::aws_lc_rs::default_provider()
 }
 
+// rustls marks this provider as deprecated because it has no post-quantum key exchange. Whoever turns on the feature `ring` chose it, and it stays
+// available until rustls removes it.
 #[cfg(all(feature = "ring", not(feature = "aws-lc-rs")))]
+#[allow(deprecated)]
 fn crypto_provider() -> rustls::crypto::CryptoProvider {
     rustls::crypto::ring::default_provider()
 }
